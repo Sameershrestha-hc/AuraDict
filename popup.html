@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraDict</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <h1>AuraDict</h1>
+      </div>
+    </header>
+
+    <!-- Search Form -->
+    <form id="search-form" class="search-form">
+      <input type="text" id="search-input" placeholder="Type a word..." autocomplete="off" autofocus>
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+    </form>
+
+    <!-- Results / History Container -->
+    <main id="main-content" class="main-content">
+      <!-- Default view: History and Welcome -->
+      <div id="default-view" class="view-section">
+        <div class="welcome-box">
+          <p>Highlight any word on a webpage to see its definition instantly, or search a word manually above.</p>
+        </div>
+        <div id="history-section" style="display: none;">
+          <h2>Recent Searches</h2>
+          <div id="history-list" class="history-list"></div>
+          <button id="clear-history-btn" class="clear-btn">Clear History</button>
+        </div>
+      </div>
+
+      <!-- Result View -->
+      <div id="result-view" class="view-section" style="display: none;">
+        <div class="word-header">
+          <div class="word-title-row">
+            <h2 id="result-word">Word</h2>
+            <button id="voice-btn" class="voice-btn" title="Play pronunciation" style="display: none;">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+          </div>
+          <span id="result-phonetic"></span>
+        </div>
+        <div id="result-meanings" class="result-meanings"></div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-view" class="view-section loader-container" style="display: none;">
+        <div class="loader"></div>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-view" class="view-section" style="display: none;">
+        <div id="error-message" class="error-box"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
